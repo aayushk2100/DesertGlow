@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{margin:0;background:#211b22;color:#ffedc6;font-family:Georgia,serif;overflow:hidden}#scene,#vignette{position:fixed;inset:0}canvas{display:block}#vignette{pointer-events:none;background:radial-gradient(ellipse,transparent 48%,#25131b75)}[hidden]{display:none!important}#hud,footer,#cross,#banner,#pop{position:fixed;z-index:2}#hud{top:18px;left:3%;right:3%;display:flex;align-items:start;justify-content:space-between;gap:12px}.health{width:29%;font: bold 15px Georgia;letter-spacing:2px}.health span{float:right}.track{height:13px;background:#392329;border:2px solid #f6d7a2;margin-top:5px;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;width:100%;background:#76e0bc;transition:width .25s}.rival i{background:#ed765b}.score{text-align:center;font-size:clamp(11px,2vw,20px);text-shadow:1px 2px #34202b}.score small,footer small{display:block;margin-top:5px;letter-spacing:1px}#cross{left:50%;top:50%;transform:translate(-50%,-50%);font:32px Georgia;color:#fff2c9;text-shadow:0 0 4px #41251e;pointer-events:none}#banner{top:24%;width:100%;text-align:center;font-weight:bold;font-size:clamp(32px,7vw,90px);text-shadow:3px 4px #472333;pointer-events:none}#pop{top:44%;left:53%;font-weight:bold;color:#fff3a6;font-size:24px;pointer-events:none}footer{bottom:12px;left:3%;right:3%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;text-shadow:1px 2px #40242a}#rack{display:flex;gap:5px;margin-top:5px}.charge{width:15px;height:25px;border:2px solid #f9d397;border-radius:9px;background:#49363b}.charge.full{background:linear-gradient(#fff4a2,#e99543);box-shadow:0 0 8px #ffc65c}.actions{display:flex;gap:5px;flex-wrap:wrap}button{cursor:pointer;color:#ffeac0;background:#50333a;border:1px solid #d8a969;border-radius:5px;padding:10px 14px;font: bold 13px Georgia;letter-spacing:1px}button:hover{background:#75434a}#overlay{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:#21192455;overflow:auto;padding:16px}.panel{width:min(430px,100%);background:linear-gradient(145deg,#39252aef,#211a25f5);border:1px solid #d4a46e;border-radius:10px;padding:clamp(20px,4vw,40px);box-shadow:0 18px 60px #1c101aaa;text-align:center}.eyebrow{font-size:11px;letter-spacing:3px;color:#e9b778}h1{font-size:clamp(48px,10vw,88px);line-height:.82;margin:20px 0 12px;letter-spacing:-4px;text-shadow:3px 4px #8a4130}h1 em{color:#f2aa55;font-style:normal}.panel p{color:#e8cba8}#menu,#sub{display:grid;gap:9px}#menu button,#sub button{padding:13px}#sub:not(:empty){margin-top:12px}input{padding:12px;border:1px solid #d8a969;background:#281d24;color:#fff;font:inherit;border-radius:4px}@media(max-width:600px){#hud{top:8px}.health{font-size:10px;letter-spacing:0}footer{bottom:5px}.actions button{padding:7px;font-size:10px}footer small{font-size:10px}.panel{padding:20px}}
+#cross.tagged{color:#ffbd56;transform:translate(-50%,-50%) scale(1.25)}
+
+body.playing{cursor:none}
+#dialog{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#241a22aa;padding:16px;overflow:auto}
+#dialog h2{color:#f3b969;font-size:clamp(27px,5vw,45px);margin:12px 0}
+#dialogText{text-align:left;line-height:1.5}#dialogText ul{padding-left:22px}
+#dialogActions{display:grid;gap:8px;margin-top:16px}
+.credit{position:fixed;right:18px;bottom:12px;font:12px system-ui;color:#e9cba6;opacity:.8;pointer-events:none}
+.charge,.charge.full{width:18px;height:28px;border:0;border-radius:0;clip-path:polygon(55% 0,100% 0,65% 38%,93% 38%,25% 100%,42% 56%,5% 56%);background:#62434a;box-shadow:none}
+.charge.full{background:linear-gradient(135deg,#fff5c0,#f5a83d,#ffdc78)}
+
+#chargeDial{position:fixed;right:7%;bottom:19%;width:110px;height:110px;border:2px solid #e8b870;border-radius:50%;background:#452b29cc;box-shadow:0 0 16px #ffb84d77;pointer-events:none;z-index:2}
+#chargeDial i{position:absolute;width:17px;height:17px;left:44px;top:44px;border:1px solid #b48a65;border-radius:50%;background:#5a4040;transform:rotate(calc(var(--i)*60deg)) translateY(-36px)}
+#chargeDial i:nth-child(1){--i:0}#chargeDial i:nth-child(2){--i:1}#chargeDial i:nth-child(3){--i:2}#chargeDial i:nth-child(4){--i:3}#chargeDial i:nth-child(5){--i:4}#chargeDial i:nth-child(6){--i:5}
+#chargeDial i.filled{background:#ffd474;box-shadow:0 0 10px #ffb239}
+
+#dialogText{font:14px/1.5 system-ui,sans-serif}
+#dialogText ul{margin:8px 0;padding-left:20px}
+#dialog h2{font-size:clamp(24px,4vw,34px)}
+
+#chargeDial{border:2px solid #e8b870;background:radial-gradient(circle,#78502fdd,#382326ee);box-shadow:0 0 18px #ffb84d77,inset 0 0 12px #e89a4366}
+#chargeDial i.filled{background:linear-gradient(135deg,#fff3b5,#ec9a32);box-shadow:0 0 10px #ffb239}
+
+/* Illustrated ammunition HUD */
+#rack{gap:4px;align-items:end}
+#rack .charge,#rack .charge.full{width:20px;height:36px;border:0;border-radius:0;clip-path:none;
+ background: url('/ammo-icon.svg') center/contain no-repeat;box-shadow:none}
+#rack .charge{opacity:.24;filter:grayscale(.8)}
+#rack .charge.full{opacity:1;filter:drop-shadow(0 0 3px #eeb14e88)}
+#ammoCount{color:#ffd481}
